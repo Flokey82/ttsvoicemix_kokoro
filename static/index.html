@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kokoro Voice Mixer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <main class="glass-container">
+        <header>
+            <h1>Kokoro Voice Mixer</h1>
+            <p>Blend style vectors to create unique synthetic voices</p>
+        </header>
+
+        <section class="controls">
+            <div class="input-group">
+                <label for="text-input">Text to Synthesize</label>
+                <textarea id="text-input" placeholder="Enter text here...">Hello, this is a test of the Kokoro Voice Mixer blending two different voices together.</textarea>
+            </div>
+
+            <div class="voice-selection">
+                <div class="select-box">
+                    <label for="voice-a">Voice A</label>
+                    <select id="voice-a"></select>
+                </div>
+                <div class="blend-control">
+                    <label for="blend-ratio">Blend Ratio</label>
+                    <input type="range" id="blend-ratio" min="0" max="1" step="0.01" value="0.5">
+                    <div class="blend-labels">
+                        <span>A</span>
+                        <span id="blend-value">50%</span>
+                        <span>B</span>
+                    </div>
+                </div>
+                <div class="select-box">
+                    <label for="voice-b">Voice B</label>
+                    <select id="voice-b"></select>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <button id="generate-btn" class="primary-btn">
+                    <span class="btn-text">Generate Audio</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </div>
+        </section>
+
+        <section class="output-section">
+            <div class="audio-card hidden" id="audio-card">
+                <div class="card-header">Resulting Audio</div>
+                <audio id="audio-player" controls></audio>
+                <a id="download-link" class="download-btn" download="synthetic_voice.wav">Download WAV</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

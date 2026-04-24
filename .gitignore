@@ -1,0 +1,22 @@
+# Binaries and shared libraries
+bin/
+kokoro-mixer
+voice-blend
+
+# Assets (Models, Voices, Tokenizer)
+assets/
+
+# Temporary Audio files
+*.wav
+
+# OS files
+.DS_Store
+
+# Go specific
+vendor/
+*.log
+*.exe
+*.test
+*.prof
+cpu.out
+mem.out
